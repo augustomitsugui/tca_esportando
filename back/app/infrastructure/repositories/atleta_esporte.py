@@ -71,10 +71,10 @@ class AtletaEsporteRepositoryImpl(
             for m in result.scalars().all()
         ]
 
-    @staticmethod
-    def _to_entity_with_names(row: tuple) -> AtletaEsporte:
+    def _to_entity_with_names(self, row: tuple) -> AtletaEsporte:
         model, atleta_nome, esporte_nome = row
         entity = self._to_entity(model)
+
         return AtletaEsporte(
             id=entity.id,
             atleta_id=entity.atleta_id,
@@ -128,13 +128,30 @@ class AtletaEsporteRepositoryImpl(
         )
         await self.session.commit()
 
+    
     async def list_by_atleta(self, atleta_id: UUID) -> list[AtletaEsporte]:
         result = await self.session.execute(
-            select(AtletaEsporteModel).where(
-                AtletaEsporteModel.atleta_id == atleta_id
+            select(
+                AtletaEsporteModel,
+                AtletaModel.nome,
+                EsporteModel.nome,
             )
+            .join(
+                AtletaModel,
+                AtletaModel.id == AtletaEsporteModel.atleta_id,
+            )
+            .join(
+                EsporteModel,
+                EsporteModel.id == AtletaEsporteModel.esporte_id,
+            )
+            .where(AtletaEsporteModel.atleta_id == atleta_id)
         )
-        return [self._to_entity(model) for model in result.scalars().all()]
+
+        return [
+            self._to_entity_with_names(row)
+            for row in result.all()
+        ]
+
 
     async def list_by_esporte(self, esporte_id: UUID) -> list[AtletaEsporte]:
         result = await self.session.execute(
@@ -144,16 +161,35 @@ class AtletaEsporteRepositoryImpl(
         )
         return [self._to_entity(model) for model in result.scalars().all()]
 
+    
     async def list_by_atleta_status(
         self, atleta_id: UUID, status: AtletaEsporteStatus
     ) -> list[AtletaEsporte]:
         result = await self.session.execute(
-            select(AtletaEsporteModel).where(
+            select(
+                AtletaEsporteModel,
+                AtletaModel.nome,
+                EsporteModel.nome,
+            )
+            .join(
+                AtletaModel,
+                AtletaModel.id == AtletaEsporteModel.atleta_id,
+            )
+            .join(
+                EsporteModel,
+                EsporteModel.id == AtletaEsporteModel.esporte_id,
+            )
+            .where(
                 AtletaEsporteModel.atleta_id == atleta_id,
                 AtletaEsporteModel.status == status.value,
             )
         )
-        return [self._to_entity(model) for model in result.scalars().all()]
+
+        return [
+            self._to_entity_with_names(row)
+            for row in result.all()
+        ]
+
 
     async def _list_for_trainer(
         self, user_id: UUID, status: AtletaEsporteStatus

@@ -1,6 +1,5 @@
 import { tokenStorage } from './tokenStorage.js';
 
-// O Vite repassa /api/* para o backend (veja vite.config.js).
 const BASE = '/api';
 
 let onUnauthorized = () => {};
@@ -16,7 +15,6 @@ export class ApiError extends Error {
   }
 }
 
-// códigos do fastapi-users traduzidos para a tela
 const KNOWN_CODES = {
   LOGIN_BAD_CREDENTIALS: 'E-mail ou senha incorretos.',
   LOGIN_USER_NOT_VERIFIED: 'Esta conta ainda não foi verificada.',

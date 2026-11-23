@@ -33,6 +33,7 @@
   let values = {};
   let formError = '';
   let saving = false;
+  let repeatWeeks = 0; // treinos semanais: repetições extras (máx. 4 = até 1 mês)
 
   let toDelete = null;
   let deleting = false;
@@ -80,9 +81,11 @@
   }
 
   onMount(load);
+  export const reload = load;
 
   function openCreate() {
     editing = null;
+    repeatWeeks = 0;
     values = emptyValues(config.fields);
     formError = '';
     formOpen = true;
@@ -104,8 +107,24 @@
         await api.put(`${config.endpoint}/${editing.id}`, payload);
         toast.success(`Salvo com sucesso.`);
       } else {
-        await api.post(config.endpoint, { ...payload, ...(config.defaults?.(user) ?? {}) });
-        toast.success(`Novo(a) ${config.singular} criado(a)!`);
+        const extra = config.repeat ? Number(repeatWeeks) || 0 : 0;
+        const base = { ...payload, ...(config.defaults?.(user) ?? {}) };
+        let created = 0;
+        try {
+          for (let i = 0; i <= extra; i++) {
+            const d = new Date(payload.data_hora);
+            d.setDate(d.getDate() + 7 * i);
+            await api.post(config.endpoint, i === 0 ? base : { ...base, data_hora: d.toISOString() });
+            created++;
+          }
+        } catch (err) {
+          if (created > 0) {
+            await load();
+            throw new Error(`${created} criado(s) antes do erro: ${errorMessage(err)}`);
+          }
+          throw err;
+        }
+        toast.success(extra ? `${created} treinos semanais criados!` : `Novo(a) ${config.singular} criado(a)!`);
       }
       formOpen = false;
       await load();
@@ -133,6 +152,7 @@
 </script>
 
 <PageHeader title={config.title} subtitle={config.subtitle} icon={config.icon}>
+  <slot name="header-actions" />
   {#if config.create}
     <Button icon="add" on:click={openCreate}>Novo {config.singular}</Button>
   {/if}
@@ -176,6 +196,18 @@
   <form id="resource-form" class="space-y-4" on:submit|preventDefault={save}>
     <Alert message={formError} />
     <DynamicForm fields={formFields} bind:values {options} />
+    {#if config.repeat && !editing}
+      <label class="block text-sm font-medium">
+        Repetir toda semana
+        <select class="field-input mt-1" bind:value={repeatWeeks}>
+          <option value={0}>Não repetir</option>
+          <option value={1}>Por mais 1 semana</option>
+          <option value={2}>Por mais 2 semanas</option>
+          <option value={3}>Por mais 3 semanas</option>
+          <option value={4}>Por mais 4 semanas (máximo, 1 mês)</option>
+        </select>
+      </label>
+    {/if}
   </form>
   <svelte:fragment slot="footer">
     <Button variant="ghost" on:click={() => (formOpen = false)}>Cancelar</Button>

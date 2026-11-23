@@ -1,7 +1,6 @@
 import { getRole, homePathFor, needsApproval } from '../lib/roles.js';
 
-// Decide para onde mandar o usuário. Retorna null quando pode ficar.
-// access: 'public' | 'guest' (só deslogado) | 'private' (logado)
+// esse arquivo serve pra definir regras de acesso a rotas, baseado no usuário logado e na rota que ele quer acessar
 export function resolveGuard(route, user) {
   if (route.redirect) return route.redirect(user);
 

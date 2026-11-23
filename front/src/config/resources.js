@@ -69,6 +69,7 @@ export const resources = {
     fields: treinoFields('/esportes', '/treinadores/me/locais'),
     // o treino precisa pertencer ao treinador logado
     defaults: (user) => ({ treinador_id: user.profile_id }),
+    repeat: true, // permite repetir o treino toda semana (máx. 4 semanas)
     create: true,
     edit: true,
     remove: true,

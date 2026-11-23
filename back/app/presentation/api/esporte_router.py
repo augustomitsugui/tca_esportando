@@ -52,6 +52,25 @@ async def listar_esportes(
     ]
 
 
+@router.get("/disponiveis", response_model=list[EsporteResponse])
+async def listar_esportes_disponiveis(
+    user: UserModel = Depends(require_treinador),
+    use_cases: EsporteUseCases = Depends(get_esporte_use_cases),
+) -> list[EsporteResponse]:
+    itens = await use_cases.list_available(user.id, user.is_superuser)
+    return [EsporteResponse.model_validate(item) for item in itens]
+
+
+@router.post("/{esporte_id}/adotar", response_model=EsporteResponse)
+async def adotar_esporte(
+    esporte_id: UUID,
+    user: UserModel = Depends(require_treinador),
+    use_cases: EsporteUseCases = Depends(get_esporte_use_cases),
+) -> EsporteResponse:
+    esporte = await use_cases.adopt(esporte_id, user.id, user.is_superuser)
+    return EsporteResponse.model_validate(esporte)
+
+
 @router.get("/{esporte_id}", response_model=EsporteResponse)
 async def obter_esporte(
     esporte_id: UUID,

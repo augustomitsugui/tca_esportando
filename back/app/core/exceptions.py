@@ -23,3 +23,8 @@ class InvalidReference(ApplicationError):
 class Forbidden(ApplicationError):
     def __init__(self, message: str = "Você não tem permissão para executar esta ação."):
         super().__init__(message, 403)
+
+
+class Conflict(ApplicationError):
+    def __init__(self, message: str):
+        super().__init__(message, 409)

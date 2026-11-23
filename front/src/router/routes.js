@@ -8,6 +8,7 @@ import RegisterPage from '../pages/auth/RegisterPage.svelte';
 import PendingPage from '../pages/auth/PendingPage.svelte';
 import NotFoundPage from '../pages/NotFoundPage.svelte';
 import DashboardPage from '../pages/dashboard/DashboardPage.svelte';
+import TrainerSportsPage from '../pages/trainer/TrainerSportsPage.svelte';
 import ResourcePage from '../pages/shared/ResourcePage.svelte';
 import ProfilePage from '../pages/shared/ProfilePage.svelte';
 import LocalsPage from '../pages/shared/LocalsPage.svelte';
@@ -22,11 +23,9 @@ const only = (...roles) => ({ ...app, roles });
 export const routes = [
   { path: '/', redirect: (user) => homePathFor(user) },
 
-  // --- público ---
   { path: '/login', title: 'Entrar', access: 'guest', layout: AuthLayout, component: LoginPage },
   { path: '/cadastro', title: 'Criar conta', access: 'guest', layout: AuthLayout, component: RegisterPage },
 
-  // --- treinador/coordenador aguardando aprovação ---
   { path: '/aguardando', title: 'Aguardando aprovação', access: 'private', pendingOnly: true, layout: AuthLayout, component: PendingPage },
 
   // --- painel (atleta, treinador, coordenador) ---
@@ -38,7 +37,7 @@ export const routes = [
   { path: '/atleta/treinos', title: 'Meus treinos', ...only('atleta'), component: AthleteTrainingsPage },
 
   // --- treinador ---
-  { path: '/treinador/esportes', title: 'Meus esportes', ...only('treinador'), component: ResourcePage, props: { resource: 'treinadorEsportes' } },
+  { path: '/treinador/esportes', title: 'Meus esportes', ...only('treinador'), component: TrainerSportsPage },
   { path: '/treinador/locais', title: 'Locais', ...only('treinador'), component: ResourcePage, props: { resource: 'treinadorLocais' } },
   { path: '/treinador/treinos', title: 'Treinos', ...only('treinador'), component: ResourcePage, props: { resource: 'treinadorTreinos' } },
   { path: '/treinador/solicitacoes', title: 'Pedidos de atletas', ...only('treinador'), component: TrainerLinksPage, props: { mode: 'pending' } },

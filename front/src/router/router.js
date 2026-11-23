@@ -1,7 +1,6 @@
 import { writable } from 'svelte/store';
 
-// Roteador por caminho usando a History API: URLs limpas (/login, /admin
-
+// Lê a localização atual do navegador
 const read = () => ({
   path: window.location.pathname.replace(/(.)\/+$/, '$1'),
   search: window.location.search,

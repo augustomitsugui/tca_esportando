@@ -1,4 +1,3 @@
-```python
 """Fix foreign key cascade on association tables.
 
 Revision ID: 8db1d796bc8e
@@ -205,4 +204,3 @@ def downgrade() -> None:
         ["treinador_id"],
         ["id"],
     )
-```

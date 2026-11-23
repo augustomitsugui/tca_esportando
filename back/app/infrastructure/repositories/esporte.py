@@ -1,10 +1,12 @@
-from sqlalchemy import select
+from sqlalchemy import delete as sa_delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from app.domain.entities.esporte import Esporte
 from app.infrastructure.database.models import (
     CoordenadorModel,
     EsporteModel,
+    AtletaEsporteModel,
     EsporteTreinadorModel,
+    TreinoModel,
     RoleRequestModel,
 )
 from app.infrastructure.database.models import LocalEsporteModel
@@ -86,3 +88,11 @@ class EsporteRepositoryImpl(BaseRepositoryImpl[Esporte, EsporteModel]):
             )
         )
         return result.scalar_one_or_none()
+
+    async def delete(self, entity_id: UUID) -> bool:
+        # remove dependentes explicitamente (não depende do ON DELETE CASCADE do banco)
+        for model in (TreinoModel, LocalEsporteModel, EsporteTreinadorModel, AtletaEsporteModel):
+            await self.session.execute(
+                sa_delete(model).where(model.esporte_id == entity_id)
+            )
+        return await super().delete(entity_id)
