@@ -3,6 +3,7 @@
 
   export let value = 'atleta';
 
+  // pra ficar bonitinho la no login
   const roles = [
     { id: 'atleta', label: 'Sou atleta', icon: 'directions_run', text: 'Quero treinar' },
     { id: 'treinador', label: 'Sou treinador', icon: 'sports', text: 'Quero orientar' },

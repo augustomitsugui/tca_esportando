@@ -4,7 +4,7 @@
   import Avatar from '../ui/Avatar.svelte';
   import StatusBadge from '../ui/StatusBadge.svelte';
 
-  // Vínculo atleta <-> esporte
+  // Vínculo atleta <-> esporte 
   export let vinculo;
   export let showAthlete = false; // visão do treinador mostra o atleta
 </script>

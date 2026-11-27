@@ -6,7 +6,7 @@
   import Icon from '../ui/Icon.svelte';
 
   export let items = [];
-  export let open = false; // gaveta no mobile
+  export let open = false; // gaveta no celular durrrr
 
   const dispatch = createEventDispatcher();
 

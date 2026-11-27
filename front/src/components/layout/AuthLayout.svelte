@@ -11,7 +11,7 @@
   ];
 </script>
 
-<div class="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
+<div class="grid h-screen overflow-hidden lg:grid-cols-[1.05fr_1fr]">
   <!-- painel esportivo -->
   <section class="stripes relative hidden overflow-hidden bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 lg:block">
     <span class="absolute -right-24 top-0 h-[140%] w-40 rotate-[18deg] bg-accent-600"></span>
@@ -26,14 +26,14 @@
       />
     {/each}
 
-    <div class="relative flex h-full flex-col justify-between p-12 text-white">
+    <div class="relative absolute flex h-full flex-col justify-between p-12 text-white">
       <Logo light />
       <div>
         <h2 class="sport-title text-7xl leading-[0.9] text-white xl:text-8xl">
-          Vamos<br />jogar<br />juntos
+          Vamos<br />jogar<br />juntos!!!
         </h2>
         <p class="mt-5 max-w-sm text-lg text-brand-100">
-          Esportes, treinos e atletas num só lugar.
+          Gil, dá um A pra essa dupla queridíssima
         </p>
       </div>
       <p class="text-sm text-brand-200">Esportando</p>
@@ -41,9 +41,11 @@
   </section>
 
   <!-- conteúdo -->
-  <main class="flex items-center justify-center px-4 py-10 sm:px-10">
+   <main class="flex min-h-0 overflow-y-auto items-start justify-center px-4 py-10 sm:px-10">
     <div class="w-full max-w-xl">
-      <div class="mb-8 lg:hidden"><Logo /></div>
+      <div class="mb-8 lg:hidden">
+        <Logo />
+      </div>
       <slot />
     </div>
   </main>

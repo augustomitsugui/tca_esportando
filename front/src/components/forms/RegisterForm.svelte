@@ -1,13 +1,17 @@
 <script>
   import { createEventDispatcher } from 'svelte';
+
+  // meus lindos componentes
   import TextField from '../ui/TextField.svelte';
   import TextArea from '../ui/TextArea.svelte';
   import Button from '../ui/Button.svelte';
   import InstitutionSelect from './InstitutionSelect.svelte';
 
+  // cargo primario 
   export let role = 'atleta';
   export let loading = false;
 
+  // isso serve pra tipo identificar o tipo de usuário!! "ai eu so atleta bla bla "
   const dispatch = createEventDispatcher();
 
   let nome = '';
@@ -38,6 +42,7 @@
         institution_description: optional(institutionDescription),
         institution_latitude: optionalNumber(latitude),
         institution_longitude: optionalNumber(longitude),
+        // eu queria usar isso aqui pra botar no mapa mas ai nao deu tempo entao ficou por isso mesmo
       });
     }
   }
